@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>The Bads of Bollywood - Season 01 Episode 04</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background: #f5f5f5;
+			margin: 0;
+			padding: 0;
+		}
+		.container {
+			max-width: 800px;
+			margin: 30px auto;
+			background: #fff;
+			box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+			padding: 20px;
+			border-radius: 8px;
+		}
+		.video-title {
+			font-size: 1.2em;
+			margin: 15px 0 5px 0;
+		}
+		.video-meta {
+			color: #666;
+			font-size: 0.95em;
+			margin-bottom: 10px;
+		}
+		video {
+			width: 100%;
+			border-radius: 6px;
+			background: #000;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<div class="video-title">Alice in Border Land Season 3<span id="ep-num"></span>04</span></div>
+		<div class="video-meta">Duration: 46:56</div>
+		<div style="margin-bottom: 15px;">
+			<button class="ep-btn" data-ep="1">Ep 1</button>
+			<button class="ep-btn" data-ep="2">Ep 2</button>
+			<button class="ep-btn" data-ep="3">Ep 3</button>
+			<button class="ep-btn" data-ep="4">Ep 4</button>
+			<button class="ep-btn" data-ep="5">Ep 5</button>
+			<button class="ep-btn" data-ep="6">Ep 6</button>
+			
+		</div>
+		<video id="main-video" controls poster="https://via.placeholder.com/800x450?text=Video+Preview">
+			<source id="video-source" src="https://videos2.cdnnow.co/data8/videos/tvserials/AliceinBorderland/S03Hindi/AliceInBorderland-S03.Ep01.mp4" type="video/mp4">
+			Your browser does not support the video tag.
+		</video>
+	</div>
+	<script>
+		const video = document.getElementById('main-video');
+		const videoSource = document.getElementById('video-source');
+		const epNum = document.getElementById('ep-num');
+		const epButtons = document.querySelectorAll('.ep-btn');
+		const epLinks = {
+			1: 'https://videos2.cdnnow.co/data8/videos/tvserials/AliceinBorderland/S03Hindi/AliceInBorderland-S03.Ep01.mp4',
+			2: 'https://videos2.cdnnow.co/data8/videos/tvserials/AliceinBorderland/S03Hindi/AliceInBorderland-S03.Ep02.mp4',
+			3: 'https://videos2.cdnnow.co/data8/videos/tvserials/AliceinBorderland/S03Hindi/AliceInBorderland-S03.Ep03.mp4',
+			4: 'https://videos2.cdnnow.co/data8/videos/tvserials/AliceinBorderland/S03Hindi/AliceInBorderland-S03.Ep04.mp4',
+			5: 'https://videos2.cdnnow.co/data8/videos/tvserials/AliceinBorderland/S03Hindi/AliceInBorderland-S03.Ep05.mp4',
+			6: 'https://videos2.cdnnow.co/data8/videos/tvserials/AliceinBorderland/S03Hindi/AliceInBorderland-S03.Ep06.mp4',
+		
+		};
+		epButtons.forEach(btn => {
+			btn.addEventListener('click', function() {
+				const ep = this.getAttribute('data-ep');
+				videoSource.src = epLinks[ep];
+				video.load();
+				epNum.textContent = ep.padStart ? ep.padStart(2, '0') : ('0' + ep).slice(-2);
+				video.play();
+			});
+		});
+		document.addEventListener('keydown', function(e) {
+			if (e.target.tagName.toLowerCase() === 'input' || e.target.tagName.toLowerCase() === 'textarea') return;
+			switch (e.code) {
+				case 'ArrowRight':
+					video.currentTime += 5; // forward 5 seconds
+					e.preventDefault();
+					break;
+				case 'ArrowLeft':
+					video.currentTime -= 5; // backward 5 seconds
+					e.preventDefault();
+					break;
+				case 'ArrowUp':
+					video.volume = Math.min(1, video.volume + 0.1); // increase volume
+					e.preventDefault();
+					break;
+				case 'ArrowDown':
+					video.volume = Math.max(0, video.volume - 0.1); // decrease volume
+					e.preventDefault();
+					break;
+				case 'Space':
+					if (video.paused) {
+						video.play();
+					} else {
+						video.pause();
+					}
+					e.preventDefault();
+					break;
+			}
+		});
+	</script>
+	<!-- Video links for reference: https://videos2.cdnnow.co/data8/videos/tvserials/TheBadsofBollywood/Season01/TheBadsofBollywood-S01.Ep01.mp4 -->
+</body>
+</html>
